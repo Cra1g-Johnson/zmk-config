@@ -1,0 +1,10 @@
+// See https://zmk.dev/docs/development/hardware-integration/physical-layouts
+// for how to configure this.
+/ {
+    default_layout: default_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "Craig Dactyl";
+        transform = <&default_transform>;
+        kscan = <&kscan>;
+    };
+};

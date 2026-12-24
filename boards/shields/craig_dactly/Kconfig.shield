@@ -1,0 +1,5 @@
+config SHIELD_CRAIG_DACTLY_LEFT
+    def_bool $(shields_list_contains,craig_dactly_left)
+
+config SHIELD_CRAIG_DACTLY_RIGHT
+    def_bool $(shields_list_contains,craig_dactly_right)

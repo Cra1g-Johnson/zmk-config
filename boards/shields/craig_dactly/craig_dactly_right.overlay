@@ -1,0 +1,31 @@
+// This file was generated from a template. Edit it to match your keyboard.
+// See https://zmk.dev/docs/development/hardware-integration/new-shield for more
+// instructions.
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include "craig_dactly.dtsi"
+
+
+&kscan {
+    row-gpios
+        = <&gpio0 31 GPIO_ACTIVE_HIGH>  // R0
+        , <&gpio0 29 GPIO_ACTIVE_HIGH>  // R1
+        , <&gpio0  2 GPIO_ACTIVE_HIGH>  // R2
+        , <&gpio1 15 GPIO_ACTIVE_HIGH>  // R3
+        , <&gpio1 13 GPIO_ACTIVE_HIGH>  // R4
+        , <&gpio1 11 GPIO_ACTIVE_HIGH>  // R5
+        ;
+
+    col-gpios
+        = <&gpio0 17 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C0
+        , <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C1
+        , <&gpio0 22 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C2
+        , <&gpio0 24 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C3
+        , <&gpio1  0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C4
+        , <&gpio0 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C5
+        ;
+};
+
+&default_transform {
+    col-offset = <6>;
+};
