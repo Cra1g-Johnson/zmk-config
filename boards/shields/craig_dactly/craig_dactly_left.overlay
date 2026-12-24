@@ -6,25 +6,27 @@
 #include "craig_dactly.dtsi"
 
 &kscan {
+    diode-direction = "col2row";
+
     row-gpios
-        = <&gpio0 17 GPIO_ACTIVE_HIGH>  // R0
-        , <&gpio0 20 GPIO_ACTIVE_HIGH>  // R1
-        , <&gpio0 22 GPIO_ACTIVE_HIGH>  // R2
-        , <&gpio0 24 GPIO_ACTIVE_HIGH>  // R3
-        , <&gpio1  0 GPIO_ACTIVE_HIGH>  // R4
-        , <&gpio0 11 GPIO_ACTIVE_HIGH>  // R5
+        = <&gpio0 17 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio0 22 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio0 24 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio1  0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&gpio0 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
         ;
 
     col-gpios
-        = <&gpio0 31 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C0
-        , <&gpio0 29 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C1
-        , <&gpio0  2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C2
-        , <&gpio1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C3
-        , <&gpio1 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C4
-        , <&gpio1 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // C5
+        = <&gpio0 31 GPIO_ACTIVE_HIGH>
+        , <&gpio0 29 GPIO_ACTIVE_HIGH>
+        , <&gpio0  2 GPIO_ACTIVE_HIGH>
+        , <&gpio1 15 GPIO_ACTIVE_HIGH>
+        , <&gpio1 13 GPIO_ACTIVE_HIGH>
+        , <&gpio1 11 GPIO_ACTIVE_HIGH>
         ;
 };
 
 &default_transform {
-      col-offset = <0>;
+    col-offset = <0>;
 };
